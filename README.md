@@ -17,15 +17,15 @@ This produces an SDK prefix in `./result` with headers, libraries, and `lib/cmak
 Add this repository as an input:
 
 ```nix
-inputs.nemo-speech-nix.url = "github:<your-user>/nemo-speech-nix";
-inputs.nemo-speech-nix.inputs.nixpkgs.follows = "nixpkgs";
+inputs.nemo-speech-sdk.url = "github:j3hn-prof/nemo-speech-nix";
+inputs.nemo-speech-sdk.inputs.nixpkgs.follows = "nixpkgs";
 ```
 
 Then add the SDK to the consuming derivation:
 
 ```nix
 buildInputs = [
-  inputs.nemo-speech-nix.packages.${system}.default
+  inputs.nemo-speech-sdk.packages.${system}.default
 ];
 ```
 

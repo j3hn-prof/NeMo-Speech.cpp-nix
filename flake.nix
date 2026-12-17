@@ -1,7 +1,19 @@
 {
-  description = "A minimal flake template that you can adapt to your own project";
+  description = "Nix package for the NeMo-Speech C/C++ SDK";
 
-  inputs.nixpkgs.url = "https://flakehub.com/f/NixOS/nixpkgs/0";
+  inputs = {
+    nixpkgs.url = "https://flakehub.com/f/NixOS/nixpkgs/0";
+
+    nemoSrc = {
+      url = "github:NVIDIA/NeMo-Speech.cpp/v0.3.1";
+      flake = false;
+    };
+
+    llamaSrc = {
+      url = "github:ggml-org/llama.cpp/bd4f514db14d87fded667787a7a963bfbaa98e89";
+      flake = false;
+    };
+  };
 
   outputs =
     { self, ... }@inputs:
@@ -28,6 +40,15 @@
         );
     in
     {
+      packages = forEachSupportedSystem (
+        { pkgs, ... }: {
+          nemo-speech-sdk = pkgs.callPackage ./nix/package.nix {
+            inherit (inputs) nemoSrc llamaSrc;
+          };
+          default = self.packages.${pkgs.stdenv.hostPlatform.system}.nemo-speech-sdk;
+        }
+      );
+
       devShells = forEachSupportedSystem (
         { pkgs, system }:
         {

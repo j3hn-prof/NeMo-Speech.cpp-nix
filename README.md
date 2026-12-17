@@ -1,4 +1,4 @@
-# nemo-speech-nix
+# NeMo-Speech.cpp Bindings for Nix
 
 A standalone Nix flake packaging the [NeMo-Speech.cpp](https://github.com/NVIDIA/NeMo-Speech.cpp) native C/C++ SDK.
 
